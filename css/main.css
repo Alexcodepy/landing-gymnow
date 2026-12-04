@@ -306,16 +306,13 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .tiempos__fuentes a { color: #8a8a8a; }
 
 @media (max-width: 900px) {
-  .tiempos { height: 340vh; }
-  .tiempos__in { grid-template-columns: 1fr; gap: 12px; align-content: center; height: 100%; padding-bottom: 76px; }
-  .maquina { width: min(100%, 34vh * .5523); width: min(100%, 34svh * .5523); }
-  .tiempos__titulo { display: none; }
+  .tiempos__in { grid-template-columns: 1fr; gap: 32px; }
+  .maquina { width: min(45%, 170px); }
   .tiempos__texto .etiqueta { margin-bottom: 12px; }
   .paso h3 { margin-bottom: 18px; }
   .paso p { font-size: 14px; margin-top: 14px; }
   .compara__fila { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .compara__fila > span:first-child { grid-column: 1 / -1; }
-  .tiempos__meta { margin-top: 16px; }
   .tiempos__fuentes { margin-top: 10px; font-size: 10px; }
 }
 
@@ -339,7 +336,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .js .ventisca .btn { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s .6s; }
 .ventisca.is-despejado .btn { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .ventisca.is-despejado .ventisca__aviso { opacity: 0; }
-@media (max-width: 900px) { .ventisca__aviso { bottom: 96px; } }
 
 /* --------------------------------------------------------------- producto parte por parte */
 .partes { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 96px); }
@@ -604,13 +600,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .js .ficha__datos .tabla tr, .js .ficha__datos .incluye div { opacity: 1; transform: none; }
   .cota__linea { stroke-dashoffset: 0; } .cota__tope, .cota__txt { opacity: 1; }
   .nieve, .escarcha { display: none; }
-  .tiempos, .ventisca { height: auto; }
-  .tiempos__escena, .ventisca__escena { position: relative; height: auto; padding-block: var(--seccion); }
-  .tiempos__pasos { gap: 56px; }
-  .paso { grid-area: auto; opacity: 1; transform: none; visibility: visible; }
-  .paso .compara__barra i { transform: scaleX(var(--v)); }
-  .tiempos__meta, .ventisca__nieve, .ventisca__aviso { display: none; }
-  .js .ventisca .btn { opacity: 1; visibility: visible; transform: none; }
 }
 
 /* Ficha: datos a la izquierda, dibujo fijo a la derecha */
@@ -618,4 +607,20 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .ficha { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
   .ficha__fija { order: 2; }
   .ficha__datos { order: 1; }
+}
+
+/* --------------------------------------------------------------- escenas estáticas
+   «Frente a frente» y la ventisca son animaciones de scroll con escena pegajosa.
+   En móvil y con movimiento reducido se sirven quietas: mismo contenido, sin recorrido ni canvas. */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .tiempos, .ventisca { height: auto; }
+  .tiempos__escena, .ventisca__escena { position: relative; height: auto; overflow: visible; padding-block: var(--seccion); }
+  .tiempos__in { height: auto; padding-top: 0; padding-bottom: 0; }
+  .tiempos__pasos { gap: 56px; }
+  .paso { grid-area: auto; opacity: 1; transform: none; visibility: visible; transition: none; }
+  .paso .compara__barra i { transform: scaleX(var(--v)); transition: none; }
+  /* la pila se queda arriba, que es donde la deja la animación */
+  .maquina__pila { transform: translateY(-122.95%); }
+  .tiempos__meta, .ventisca__nieve, .ventisca__aviso { display: none; }
+  .js .ventisca .btn { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 }

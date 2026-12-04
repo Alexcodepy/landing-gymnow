@@ -17,7 +17,7 @@
   if (anio) anio.textContent = new Date().getFullYear();
 
   // ───────────────────────────── Medidas (solo al cargar y al redimensionar, nunca por fotograma)
-  const m = { vh: innerHeight, heroH: 0, tiemposTop: 0, tiemposLen: 1, ventTop: 0, ventLen: 1, docLen: 1 };
+  const m = { vh: innerHeight, heroH: 0, tiemposTop: 0, tiemposLen: 1, ventTop: 0, ventLen: 1, docLen: 1, movil: false };
 
   const medir = () => {
     m.vh = innerHeight;
@@ -34,6 +34,8 @@
       m.ventTop = v.getBoundingClientRect().top + y;
       m.ventLen = Math.max(1, v.offsetHeight - m.vh);
     }
+    // En móvil las dos escenas pegajosas se sirven estáticas desde el CSS
+    m.movil = matchMedia('(max-width: 900px)').matches;
     m.docLen = Math.max(1, document.documentElement.scrollHeight - m.vh);
     tick();
   };
@@ -140,6 +142,7 @@
 
   const actualizarTiempos = y => {
     if (!pasosEl.length) return;
+    if (m.movil) { if (pila) pila.style.transform = ''; return; }
     const p = reducido ? 1 : clamp((y - m.tiemposTop) / m.tiemposLen);
     const n = pasosEl.length;
     const s = Math.min(n - 1, Math.floor(p * n));
@@ -366,7 +369,8 @@
   const prepararVentisca = () => {
     if (!vent || !VC.canvas || reducido) return;
     VC.activa = getComputedStyle(VC.canvas).display !== 'none';
-    if (!VC.activa) return;
+    // En móvil la escena es estática: fuera el estado que dejó la animación
+    if (!VC.activa) { vent.classList.remove('is-despejado'); return; }
     if (!VC.ctx) {
       VC.canvas.width = FN; VC.canvas.height = FM;
       VC.ctx = VC.canvas.getContext('2d');
