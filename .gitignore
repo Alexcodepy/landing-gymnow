@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+.firebase/
+firebase-debug.log
+# fotos originales y manual de marca: no van al repo público
+.originales/
