@@ -8,7 +8,7 @@
       "**/.*/**",
       "**/node_modules/**",
       "docs/**",
-      "FIREBASE.md"
+      "MANUAL.md"
     ],
     "cleanUrls": true,
     "headers": [
