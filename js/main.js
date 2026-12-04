@@ -34,7 +34,7 @@
       m.ventTop = v.getBoundingClientRect().top + y;
       m.ventLen = Math.max(1, v.offsetHeight - m.vh);
     }
-    // Las dos escenas pegajosas se sirven estáticas desde el CSS fuera del PC
+    // Fuera del PC las dos escenas pegajosas no se sirven: el CSS las quita
     m.movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
     m.docLen = Math.max(1, document.documentElement.scrollHeight - m.vh);
     tick();
@@ -142,7 +142,7 @@
 
   const actualizarTiempos = y => {
     if (!pasosEl.length) return;
-    if (m.movil) { if (pila) pila.style.transform = ''; return; }
+    if (m.movil) return;
     const p = reducido ? 1 : clamp((y - m.tiemposTop) / m.tiemposLen);
     const n = pasosEl.length;
     const s = Math.min(n - 1, Math.floor(p * n));
@@ -368,7 +368,8 @@
 
   const prepararVentisca = () => {
     if (!vent || !VC.canvas || reducido) return;
-    VC.activa = getComputedStyle(VC.canvas).display !== 'none';
+    // No basta el display propio: la sección entera puede estar fuera del documento visual
+    VC.activa = VC.canvas.offsetWidth > 0 && VC.canvas.offsetHeight > 0;
     // En móvil la escena es estática: fuera el estado que dejó la animación
     if (!VC.activa) { vent.classList.remove('is-despejado'); return; }
     if (!VC.ctx) {

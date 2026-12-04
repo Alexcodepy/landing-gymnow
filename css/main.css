@@ -305,17 +305,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .tiempos__fuentes { font-size: 11px; line-height: 1.5; color: #6b6b6b; margin-top: 20px; max-width: 70ch; }
 .tiempos__fuentes a { color: #8a8a8a; }
 
-@media (max-width: 900px) {
-  .tiempos__in { grid-template-columns: 1fr; gap: 32px; }
-  .maquina { width: min(45%, 170px); }
-  .tiempos__texto .etiqueta { margin-bottom: 12px; }
-  .paso h3 { margin-bottom: 18px; }
-  .paso p { font-size: 14px; margin-top: 14px; }
-  .compara__fila { grid-template-columns: 1fr auto; gap: 6px 12px; }
-  .compara__fila > span:first-child { grid-column: 1 / -1; }
-  .tiempos__fuentes { margin-top: 10px; font-size: 10px; }
-}
-
 /* --------------------------------------------------------------- ventisca */
 .ventisca { position: relative; height: 280vh; background: linear-gradient(var(--negro), #0b1318 45%, var(--negro)); }
 .ventisca__escena { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
@@ -611,9 +600,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* --------------------------------------------------------------- escenas estáticas
    «Frente a frente» y la ventisca son animaciones de scroll con escena pegajosa.
-   Solo animan en PC: cualquier pantalla táctil las recibe quietas, aunque pida «versión de escritorio»
-   y el viewport salga ancho. Mismo contenido, sin recorrido ni canvas. */
-@media (max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+   Con movimiento reducido se sirven quietas: mismo contenido, sin recorrido ni canvas. */
+@media (prefers-reduced-motion: reduce) {
   .tiempos, .ventisca { height: auto; }
   .tiempos__escena, .ventisca__escena { position: relative; height: auto; overflow: visible; padding-block: var(--seccion); }
   .tiempos__in { height: auto; padding-top: 0; padding-bottom: 0; }
@@ -624,4 +612,11 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .maquina__pila { transform: translateY(-122.95%); }
   .tiempos__meta, .ventisca__nieve, .ventisca__aviso { display: none; }
   .js .ventisca .btn { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+
+/* --------------------------------------------------------------- solo PC
+   «Frente a frente» y la ventisca no existen fuera del escritorio: el ancho no basta como
+   criterio, un móvil en «versión de escritorio» reporta ~980 px, así que cuenta el puntero. */
+@media (max-width: 900px), (pointer: coarse) {
+  .tiempos, .ventisca { display: none; }
 }
