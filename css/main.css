@@ -620,3 +620,13 @@ p { margin: 0 0 1em; max-width: 62ch; }
 @media (max-width: 900px), (pointer: coarse) {
   .tiempos, .ventisca { display: none; }
 }
+
+/* --------------------------------------------------------------- oferta (relevo de la ventisca)
+   Solo aparece donde la ventisca no se sirve: las dos condiciones son complementarias. */
+.oferta { display: none; }
+@media (max-width: 900px), (pointer: coarse) {
+  .oferta { display: block; background: linear-gradient(var(--negro), #0b1318 55%, var(--negro)); }
+  .oferta__in { text-align: center; padding-block: var(--seccion); }
+  .oferta h2 { font-size: clamp(34px, 7.2vw, 64px); line-height: .9; text-wrap: balance; }
+  .oferta p { margin: 24px auto 28px; color: #cfcfcc; font-size: clamp(15px, 1.3vw, 18px); max-width: 44ch; }
+}
