@@ -45,8 +45,6 @@ En **Settings → Pages → Custom domain** del repositorio, escribir el dominio
 ### Lo que no se publica
 `.originales/` (fotos en bruto y manual de marca) está en `.gitignore`: no sube al repositorio. `docs/` y este manual sí están en el repositorio, pero son archivos sueltos que nadie ve desde la web salvo que escriba la ruta exacta.
 
-`firebase.json` y `.firebaserc` son de un intento anterior de publicar en Firebase. No se usan y se pueden borrar.
-
 ## 4. Qué puedes cambiar tú y qué me pides a mí
 | Lo cambias tú | Me lo pides |
 |---|---|

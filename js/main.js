@@ -9,7 +9,7 @@
   const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Sustituir por la clave pública de Web3Forms del cliente (ver FIREBASE.md → Formulario)
+  // Sustituir por la clave pública de Web3Forms del cliente (ver MANUAL.md → Formulario)
   const WEB3FORMS_KEY = '';
   const CORREO = 'gymnow@gmail.com';
 
