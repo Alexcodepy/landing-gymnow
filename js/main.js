@@ -34,8 +34,8 @@
       m.ventTop = v.getBoundingClientRect().top + y;
       m.ventLen = Math.max(1, v.offsetHeight - m.vh);
     }
-    // En móvil las dos escenas pegajosas se sirven estáticas desde el CSS
-    m.movil = matchMedia('(max-width: 900px)').matches;
+    // Las dos escenas pegajosas se sirven estáticas desde el CSS fuera del PC
+    m.movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
     m.docLen = Math.max(1, document.documentElement.scrollHeight - m.vh);
     tick();
   };

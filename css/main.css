@@ -611,8 +611,9 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* --------------------------------------------------------------- escenas estáticas
    «Frente a frente» y la ventisca son animaciones de scroll con escena pegajosa.
-   En móvil y con movimiento reducido se sirven quietas: mismo contenido, sin recorrido ni canvas. */
-@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+   Solo animan en PC: cualquier pantalla táctil las recibe quietas, aunque pida «versión de escritorio»
+   y el viewport salga ancho. Mismo contenido, sin recorrido ni canvas. */
+@media (max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .tiempos, .ventisca { height: auto; }
   .tiempos__escena, .ventisca__escena { position: relative; height: auto; overflow: visible; padding-block: var(--seccion); }
   .tiempos__in { height: auto; padding-top: 0; padding-bottom: 0; }
