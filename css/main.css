@@ -309,7 +309,11 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .ventisca { position: relative; height: 280vh; background: linear-gradient(var(--negro), #0b1318 45%, var(--negro)); }
 .ventisca__escena { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
 .ventisca__texto { position: relative; z-index: 1; text-align: center; padding: 40px var(--gutter); }
-.ventisca h2 { font-size: clamp(34px, 7.2vw, 112px); line-height: .9; text-wrap: balance; }
+.ventisca h2 {
+  font-size: clamp(34px, 7.2vw, 112px); line-height: .9; text-wrap: balance;
+  /* exactamente el blanco de la niebla: donde la tapa, el texto desaparece */
+  color: rgb(228, 233, 238);
+}
 .ventisca__texto p { margin: 28px auto 32px; color: #cfcfcc; font-size: clamp(15px, 1.3vw, 18px); }
 .ventisca__nieve {
   position: absolute; inset: -28px; z-index: 2; width: calc(100% + 56px); height: calc(100% + 56px);
