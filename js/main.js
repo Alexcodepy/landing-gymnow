@@ -378,7 +378,7 @@
       VC.img = VC.ctx.createImageData(FN, FM);
       VC.datos = VC.img.data;
       for (let k = 0; k < FN * FM; k++) {
-        VC.datos[k * 4] = 205; VC.datos[k * 4 + 1] = 213; VC.datos[k * 4 + 2] = 221;
+        VC.datos[k * 4] = 228; VC.datos[k * 4 + 1] = 233; VC.datos[k * 4 + 2] = 238;
       }
     }
     // Si la sección está a la vista el frente no se recoloca: saltaría de golpe
